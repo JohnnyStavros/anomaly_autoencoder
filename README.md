@@ -3,6 +3,8 @@
 #### **Cel projektu:**
 Zaprojektowanie sprzętowej implementacij autoencodera splotowego do detekcji anomalii w sygnale.
 
+Projekt wykorzystuje Python 3.13.17
+
 #### **Opis plików:**
 - *ae_keras_model.py* -- skrypt trenujący model autencodera i eksportujący go do pliku .json
 - *autoencoder_export.json* -- wyeksportowany model
