@@ -11,6 +11,7 @@ Projekt wykorzystuje Python 3.13.17
 - *convert_streaming_ae.py* -- skrypt w MyHDL z układem cyfrowym realizującym autoencoder
 - *tb_convert_streaming_ae.py* -- testbench sprawdzający działanie autencodera w MyHDL
 - *frames_test.py* -- skrypt pokazujący dane trenujące i testowe na wykresie
+- *autoencoder_tests.png* -- wykresy z testów modelu
 - ./build/ -- folder z autoencoderem w Verilogu
 
 #### **Opis działania:**
@@ -39,3 +40,5 @@ Na samym końcu pliku znajduje się komenda konwertjąca MyHDL do Veriloga.
 Testbench polega na przetworzeniu wybranych ramek przez autoencoder z pliku *convert_streaming_ae.py*, a następnie wyświetlenie ich oraz wyników błędu MAE na wykresach. Ramki wybiera się w tablicach *NORMAL_WINDOW_INDICES* oraz *ANOMALY_WINDOW_INDICES* numerami  próbek, od których mają zacząć się ramki. Zakres indeksów to <0,3400>. Symulacja przetworzenia jednej bramki trwa kilka minut, a w terminalu wyświetla się wynik właśnie przeprowadzonego testu.
 
 Plik *frames_test.py* służy do wyświetlania danych testowych.
+
+Przebiegi testowe oraz wyniki modelu znajdują się w pliku *autoencoder_tests.png*. Pierwszy przebieg pochodzi z zestawu do nauki modelu i jest poprawnie oznaczony jako normalny. Kolejne trzy okna pokazują ten sam fragment przebiegu z anomalią (2 razy większa amplituda) w kolejnych momentach czasowych. Drugi i czwarty zostały poprawnie oznaczone jako anomalie. Model ma problem z detekcją przebiegów, kiedy w oknie znajduje się tylko jeden skok, dlatego okna nachodzą na siebie, aby zagwarantować detekcję. Ostatnie okno jest normalnym przebiegiem i zostało oznaczone poprawnie.
